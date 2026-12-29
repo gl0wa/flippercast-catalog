@@ -1,0 +1,18 @@
+{
+  "controller.fcp.json": {
+    "revision": "9973e2cafdaf31dd4bfea07ed4ce529b67a4cda3",
+    "path": "packages/controller.fcp.json"
+  },
+  "player.fcp.json": {
+    "revision": "9973e2cafdaf31dd4bfea07ed4ce529b67a4cda3",
+    "path": "packages/player.fcp.json"
+  },
+  "signal.fcp.json": {
+    "revision": "9973e2cafdaf31dd4bfea07ed4ce529b67a4cda3",
+    "path": "packages/signal.fcp.json"
+  },
+  "subghz.fcp.json": {
+    "revision": "9973e2cafdaf31dd4bfea07ed4ce529b67a4cda3",
+    "path": "packages/subghz.fcp.json"
+  }
+}
