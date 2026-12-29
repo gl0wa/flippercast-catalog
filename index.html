@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>FlipperCast official catalog</title>
+<style>
+  :root { color-scheme: dark; background: #10191e; color: #eef4ed; font: 110%/1.6 system-ui, sans-serif }
+  main { max-width: 42rem; margin: 10vh auto; padding: 1.4rem }
+  h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: -.04em }
+  a { color: #7ceadb; text-underline-offset: .22em; overflow-wrap: anywhere }
+  a:focus-visible { outline: solid #ffbd70; outline-offset: .2em }
+  strong { color: #ffbd70 }
+  code { font-size: .95em }
+  section { border-block: 1px solid #425158; margin-block: 2rem; padding-block: 1rem }
+</style>
+<main>
+  <strong>FlipperCast</strong>
+  <h1>Official app catalog</h1>
+  <p>Explore Wi-Fi and Sub-GHz activity, play MP3s from a Flipper microSD card or connect two controllers. Each app needs a compatible host and your permission.</p>
+  <section>
+    <p>In hybrid mode, add this URL as a catalog source.</p>
+    <p><a href="catalog.json"><code>https://gl0wa.github.io/flippercast-catalog/catalog.json</code></a></p>
+    <p>Check that the publisher is <strong>gl0wa</strong> and the catalog ID is <code>io.github.gl0wa.official</code>.</p>
+  </section>
+  <p>For local mode, transfer the <a href="https://github.com/gl0wa/flippercast-catalog/tree/main/public">offline snapshot</a> before disconnecting. Keep the index and all packages together.</p>
+  <p><a href="provenance.json">Source revisions</a> · <a href="SHA256SUMS">Checksums</a> · <a href="https://github.com/gl0wa/flippercast-catalog/blob/main/CONTRIBUTING.md">Submit an app</a></p>
+</main>
+</html>
