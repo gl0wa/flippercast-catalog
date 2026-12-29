@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.player",
+    "version": "1.0.0",
+    "name": "SD MP3 Player",
+    "description": "Browse MP3s on your Flipper microSD card and control local playback on the TV.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "media",
+    "artwork": {
+      "glyph": "MP3",
+      "color": "#923654"
+    },
+    "entry": "main",
+    "runtime": "^1.0.0",
+    "sdk": "^1.0.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": [
+      "player.sd"
+    ]
+  },
+  "main": {
+    "type": "player"
+  }
+}

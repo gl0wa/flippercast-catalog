@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.signal",
+    "version": "1.0.0",
+    "name": "Signal Viewer",
+    "description": "See sampled 2.4 GHz Wi-Fi channel use and recent signal strength. This is not a calibrated spectrum analyser.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "tools",
+    "artwork": {
+      "glyph": "WIFI",
+      "color": "#03665B"
+    },
+    "entry": "main",
+    "runtime": "^1.0.0",
+    "sdk": "^1.0.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": [
+      "signal.wifi"
+    ]
+  },
+  "main": {
+    "type": "signal",
+    "bands": [
+      "wifi"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.subghz",
+    "version": "1.0.0",
+    "name": "Sub-GHz Monitor",
+    "description": "See receive-only signal strength and recent history on supported Flipper bands. No payloads or transmission.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "tools",
+    "artwork": {
+      "glyph": "RSSI",
+      "color": "#504395"
+    },
+    "entry": "main",
+    "runtime": "^1.0.0",
+    "sdk": "^1.0.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": [
+      "signal.subghz"
+    ]
+  },
+  "main": {
+    "type": "signal",
+    "bands": [
+      "subghz"
+    ]
+  }
+}
