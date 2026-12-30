@@ -17,12 +17,12 @@ node .sdk/bin/flippercast.js verify public/catalog.json
 node --test catalog.test.mjs
 ```
 
-The last three commands work offline. To rebuild after an approved change run `node catalog.mjs --write`. To verify public source bytes run `BASE_SHA=$(git rev-parse origin/main) node catalog.mjs --sources` with full Git history. This additionally checks prior published versions and contacts only raw.githubusercontent.com for package data.
+The last three commands work offline. To rebuild after an approved change run `node catalog.mjs --write`. Run `BASE_SHA=$(git rev-parse origin/main) node catalog.mjs` with full Git history to check prior publications and source pins offline. After reviewing the sources, add `--sources` to compare package bytes with raw.githubusercontent.com.
 
 ## Trust and provenance
 
 - [provenance.json](provenance.json) binds each basename to an upstream commit and file. Combine it with the manifest source in [catalog.json](public/catalog.json). The first snapshot uses [these source files](https://github.com/gl0wa/flippercast-apps/tree/9973e2cafdaf31dd4bfea07ed4ce529b67a4cda3/packages). The index records exact sizes and SHA-256 digests. A checksum cannot establish ownership.
-- The [workflow](.github/workflows/validate.yml) checks package and catalog schemas, duplicate IDs, file membership, pinned upstream bytes, and source and version history. PR jobs run read-only without deployment credentials. Only the separate Pages job on validated main gets deployment permissions.
+- The [workflow](.github/workflows/validate.yml) checks package and catalog schemas, duplicate IDs, file membership, publisher and author continuity, version history and pinned provenance. PR jobs validate data offline after setup and have read-only permissions. Main also compares upstream bytes before publication. Only the separate Pages job on validated main gets deployment permissions.
 - Compare [catalog.commit](https://gl0wa.github.io/flippercast-catalog/catalog.commit) with a trusted main commit. Run `sha256sum -c SHA256SUMS` from an extracted artifact. Check the workflow run and Git history independently of the download. Build metadata and hashes are public, unsigned evidence.
 - No project backend, accounts for reading, analytics, external assets or runtime package dependencies. GitHub and selected catalog hosts may log network requests. Hybrid Cast uses proprietary Google services. No telemetry or media belong here.
 

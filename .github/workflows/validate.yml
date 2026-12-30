@@ -33,13 +33,16 @@ jobs:
           cd .sdk
           npm ci --ignore-scripts
           npm run build
-      - name: Validate snapshot, historical versions and upstream bytes
+      - name: Validate snapshot and history offline
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
         run: |
-          node catalog.mjs --sources
+          node catalog.mjs
           node .sdk/bin/flippercast.js verify public/catalog.json
           node --test catalog.test.mjs
+      - name: Compare reviewed upstream bytes before publishing
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node catalog.mjs --sources
       - name: Assemble offline snapshot
         run: |
           mkdir dist
@@ -47,7 +50,7 @@ jobs:
           cp LICENSE dist/LICENSE.txt
           git rev-parse HEAD > dist/catalog.commit
           cd dist
-          sha256sum *.json LICENSE.txt sdk.lock catalog.commit | tee SHA256SUMS
+          sha256sum -- *.json LICENSE.txt sdk.lock catalog.commit | tee SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: offline-catalog-${{ github.sha }}
