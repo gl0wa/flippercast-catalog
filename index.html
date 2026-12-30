@@ -13,14 +13,25 @@
   strong { color: #ffbd70 }
   code { font-size: .95em }
   section { border-block: 1px solid #425158; margin-block: 2rem; padding-block: 1rem }
+  .scan { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; padding-block: 1rem }
+  .scan img { display: block; border-radius: .3rem }
+  .scan div { flex: 1 1 15rem; min-width: 0 }
+  .scan p { margin: .4rem 0 }
+  .scan a { overflow-wrap: anywhere; font-size: .95rem }
 </style>
 <main>
   <strong>FlipperCast</strong>
   <h1>Official app catalog</h1>
   <p>Explore Wi-Fi and Sub-GHz activity, play MP3s from a Flipper microSD card or connect two controllers. Each app needs a compatible host and your permission.</p>
   <section>
-    <p>In hybrid mode, add this URL as a catalog source.</p>
-    <p><a href="catalog.json"><code>https://gl0wa.github.io/flippercast-catalog/catalog.json</code></a></p>
+    <aside class="scan">
+      <a href="catalog-qr.png" download><img width="164" height="164" src="catalog-qr.png" alt="Save the official catalogue QR code"></a>
+      <div>
+        <strong>Add from your phone</strong>
+        <p>Save the QR image. In the paired companion, open Catalogues, choose + Add and select the image. Review the decoded URL before allowing web import.</p>
+        <a href="catalog.json">https://gl0wa.github.io/flippercast-catalog/catalog.json</a>
+      </div>
+    </aside>
     <p>Check that the publisher is <strong>gl0wa</strong> and the catalog ID is <code>io.github.gl0wa.official</code>.</p>
   </section>
   <p>For local mode, transfer the <a href="https://github.com/gl0wa/flippercast-catalog/tree/main/public">offline snapshot</a> before disconnecting. Keep the index and all packages together.</p>

@@ -55,7 +55,7 @@ jobs:
           if-no-files-found: error
       - name: Include landing page
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: cp index.html dist/
+        run: cp index.html catalog-qr.png dist/
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

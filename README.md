@@ -31,3 +31,9 @@ The last three commands work offline. To rebuild after an approved change run `n
 [Submit a package for review](CONTRIBUTING.md) or publish independently. The [Dice Roller catalog](https://gl0wa.github.io/flippercast-dice/catalog.json) is a separate example with [its own source](https://github.com/gl0wa/flippercast-dice). Add both as distinct sources to test coexistence. No entry in this repository is needed for independent distribution.
 
 [MIT license](LICENSE). Each package must declare its own license.
+
+## Phone import
+
+Save the [catalogue QR image](catalog-qr.png) or enter `https://gl0wa.github.io/flippercast-catalog/catalog.json` manually. The QR contains only the public index URL. In the paired phone companion choose **Catalogues → + Add** and decode the image locally. Compare the address and publisher before enabling web import. For a disconnected network transfer the actual index and packages by file.
+
+Forks should replace the QR image and printed URL together. Encode the new index URL as a plain QR Code with error correction level M, four quiet modules and a white background. This image was generated offline with ZXing Core 3.5.4. No generator script or hosted QR service runs on a device.
